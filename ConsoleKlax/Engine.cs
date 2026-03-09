@@ -7,18 +7,19 @@ internal sealed class Engine
     // Some placeholderThings
     private int count = 0;
     private const long FrameTicks = TimeSpan.TicksPerSecond / 60;
-    private readonly Stopwatch timer = new();
+    private readonly Stopwatch _timer = new();
+    private readonly GraphicEngine _graphicEngine = new();
 
     public void Run()
     {
         while (true)
         {
-            timer.Restart();
+            _timer.Restart();
 
             PerformLogic();
             DrawScreen();
 
-            WasteTime(timer);
+            WasteTime(_timer);
 
             if (count > 600)
             {
@@ -30,10 +31,25 @@ internal sealed class Engine
     private void PerformLogic()
     {
         count++;
+
+        for (int i = 0; i < 5; i++)
+        {
+            for (int j = 0; j < 10; j++)
+            {
+                var gigi = i + j + (count / 60);
+
+                var value = gigi % 2 == 0
+                    ? '@'
+                    : '#';
+
+                _graphicEngine.Set(value, i, j);
+            }
+        }
     }
 
     private void DrawScreen()
     {
+        _graphicEngine.Render();
         Console.WriteLine($"frame {count}");
     }
 
