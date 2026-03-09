@@ -1,0 +1,16 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ConsoleKlax", "ConsoleKlax\ConsoleKlax.csproj", "{A84C0647-E4AC-4679-B10E-061E0CD1C88B}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{A84C0647-E4AC-4679-B10E-061E0CD1C88B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A84C0647-E4AC-4679-B10E-061E0CD1C88B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A84C0647-E4AC-4679-B10E-061E0CD1C88B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A84C0647-E4AC-4679-B10E-061E0CD1C88B}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal
