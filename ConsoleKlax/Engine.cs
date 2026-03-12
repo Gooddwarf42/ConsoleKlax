@@ -42,7 +42,7 @@ internal sealed class Engine
                     ? '@'
                     : '#';
 
-                _graphicEngine.Set(value, i, j);
+                _graphicEngine.Set(value, new GraphicEngine.Coordinate(i, j));
             }
         }
     }
