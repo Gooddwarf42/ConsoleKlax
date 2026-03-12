@@ -2,16 +2,24 @@ namespace ConsoleKlax;
 
 internal sealed class GraphicEngine
 {
-    private const int Width = 10;
-    private const int Height = 10;
+    private const int Width = 20;
+    private const int Height = 20;
+
     private readonly Tile[,] _frontBuffer = new Tile[Height, Width]; // FOR NOW GOOD ENOUGH, probably need something more when adding colors
+
     private readonly Tile[,] _backBuffer = new Tile[Height, Width]; // FOR NOW GOOD ENOUGH, probably need something more when adding colors
 
-    public void Initialize()
+    public static void Initialize()
     {
         Console.Clear();
         Console.SetCursorPosition(0, 0);
         Console.CursorVisible = false;
+    }
+
+    public static void RestoreConsole()
+    {
+        Console.CursorVisible = true;
+        Console.WriteLine();
     }
 
     public void Render()
@@ -20,28 +28,40 @@ internal sealed class GraphicEngine
         {
             for (int j = 0; j < Width; j++)
             {
-                //if (!_backBuffer[i, j].Equals(_frontBuffer[i, j]))
-                if (true)
+                if (_backBuffer[i, j].Equals(_frontBuffer[i, j]))
                 {
-                    Console.SetCursorPosition(j, i + 1);
-                    _frontBuffer[i, j] = _backBuffer[i, j];
-                    //Console.ForegroundColor = _frontBuffer[i, j].ForegroundColor;
-                    //Console.BackgroundColor = _frontBuffer[i, j].BackgroundColor;
-                    //Console.Write(_frontBuffer[i, j].Char);
-                    Console.Write(j);
+                    continue;
                 }
+
+                WriteTile(j, i);
             }
         }
     }
 
-    public void Set(char value, Coordinate coordinate, ConsoleColor background = ConsoleColor.Black, ConsoleColor foreground = ConsoleColor.White)
+
+    public void Set(char value, Coordinate coordinate, ConsoleColor background = ConsoleColor.White, ConsoleColor foreground = ConsoleColor.Black)
     {
-        _backBuffer[coordinate.Y, coordinate.X] = new Tile()
+        _backBuffer[coordinate.Y, coordinate.X].Char = value;
+        _backBuffer[coordinate.Y, coordinate.X].BackgroundColor = background;
+        _backBuffer[coordinate.Y, coordinate.X].ForegroundColor = foreground;
+    }
+
+    private void WriteTile(int left, int top)
+    {
+        Console.SetCursorPosition(left, top + 1);
+        _frontBuffer[top, left] = _backBuffer[top, left];
+
+        if (Console.ForegroundColor != _frontBuffer[top, left].ForegroundColor)
         {
-            Char = value,
-            BackgroundColor = background,
-            ForegroundColor = foreground,
-        };
+            Console.ForegroundColor = _frontBuffer[top, left].ForegroundColor;
+        }
+
+        if (Console.BackgroundColor != _frontBuffer[top, left].BackgroundColor)
+        {
+            Console.BackgroundColor = _frontBuffer[top, left].BackgroundColor;
+        }
+
+        Console.Write(_frontBuffer[top, left].Char);
     }
 
     internal readonly struct Coordinate
@@ -66,21 +86,27 @@ internal sealed class GraphicEngine
         public int Y { get; }
     }
 
-    internal readonly struct Tile : IEquatable<Tile>
+    internal struct Tile : IEquatable<Tile>
     {
-        public Tile() { }
+        public Tile()
+        {
+        }
 
-        public char Char { get; init; } = '.';
-        public ConsoleColor ForegroundColor { get; init; } = ConsoleColor.White;
-        public ConsoleColor BackgroundColor { get; init; } = ConsoleColor.Black;
+        public char Char { get; set; } = '.';
+
+        public ConsoleColor ForegroundColor { get; set; } =
+            ConsoleColor.White; // Apparently colors are thought for light theme terminals, ugh
+
+        public ConsoleColor BackgroundColor { get; set; } = ConsoleColor.Black;
 
         public bool Equals(Tile other)
-            => Char == other.Char && ForegroundColor == other.ForegroundColor && BackgroundColor == other.BackgroundColor;
+            => Char == other.Char && ForegroundColor == other.ForegroundColor &&
+               BackgroundColor == other.BackgroundColor;
 
         public override bool Equals(object? obj)
             => obj is Tile other && Equals(other);
 
         public override int GetHashCode()
-            => HashCode.Combine(Char, (int) ForegroundColor, (int) BackgroundColor);
+            => HashCode.Combine(Char, (int)ForegroundColor, (int)BackgroundColor);
     }
 }
