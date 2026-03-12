@@ -1,9 +1,9 @@
-namespace ConsoleKlax;
+namespace ConsoleKlax.Graphics;
 
 internal sealed class GraphicEngine
 {
-    private const int Width = 20;
-    private const int Height = 20;
+    public const int Width = 20;
+    public const int Height = 20;
 
     private readonly Tile[,] _frontBuffer = new Tile[Height, Width]; // FOR NOW GOOD ENOUGH, probably need something more when adding colors
 
@@ -63,50 +63,50 @@ internal sealed class GraphicEngine
 
         Console.Write(_frontBuffer[top, left].Char);
     }
+}
 
-    internal readonly struct Coordinate
+internal readonly struct Coordinate
+{
+    public Coordinate(int x, int y)
     {
-        public Coordinate(int x, int y)
+        if (x is < 0 or >= GraphicEngine.Width)
         {
-            if (x is < 0 or >= Width)
-            {
-                throw new ArgumentOutOfRangeException(nameof(x), "out of buffer");
-            }
-
-            if (y is < 0 or >= Height)
-            {
-                throw new ArgumentOutOfRangeException(nameof(y), "out of buffer");
-            }
-
-            X = x;
-            Y = y;
+            throw new ArgumentOutOfRangeException(nameof(x), "out of buffer");
         }
 
-        public int X { get; }
-        public int Y { get; }
-    }
-
-    internal struct Tile : IEquatable<Tile>
-    {
-        public Tile()
+        if (y is < 0 or >= GraphicEngine.Height)
         {
+            throw new ArgumentOutOfRangeException(nameof(y), "out of buffer");
         }
 
-        public char Char { get; set; } = '.';
-
-        public ConsoleColor ForegroundColor { get; set; } =
-            ConsoleColor.White; // Apparently colors are thought for light theme terminals, ugh
-
-        public ConsoleColor BackgroundColor { get; set; } = ConsoleColor.Black;
-
-        public bool Equals(Tile other)
-            => Char == other.Char && ForegroundColor == other.ForegroundColor &&
-               BackgroundColor == other.BackgroundColor;
-
-        public override bool Equals(object? obj)
-            => obj is Tile other && Equals(other);
-
-        public override int GetHashCode()
-            => HashCode.Combine(Char, (int)ForegroundColor, (int)BackgroundColor);
+        X = x;
+        Y = y;
     }
+
+    public int X { get; }
+    public int Y { get; }
+}
+
+internal struct Tile : IEquatable<Tile>
+{
+    public Tile()
+    {
+    }
+
+    public char Char { get; set; } = '.';
+
+    public ConsoleColor ForegroundColor { get; set; } = ConsoleColor.White;
+
+    public ConsoleColor BackgroundColor { get; set; } = ConsoleColor.Black;
+
+    public bool Equals(Tile other)
+        => Char == other.Char 
+           && ForegroundColor == other.ForegroundColor 
+           && BackgroundColor == other.BackgroundColor;
+
+    public override bool Equals(object? obj)
+        => obj is Tile other && Equals(other);
+
+    public override int GetHashCode()
+        => HashCode.Combine(Char, (int)ForegroundColor, (int)BackgroundColor);
 }

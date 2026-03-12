@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using ConsoleKlax.Graphics;
 
 namespace ConsoleKlax;
 
@@ -50,7 +51,7 @@ internal sealed class Engine
                 
 
                 var background = (ConsoleColor) ((i + (count / 60)) % 16);
-                _graphicEngine.Set(value, new GraphicEngine.Coordinate(j, i), background, (ConsoleColor)((int)(background + 5) % 16));
+                _graphicEngine.Set(value, new Coordinate(j, i), background, (ConsoleColor)((int)(background + 5) % 16));
             }
         }
     }
