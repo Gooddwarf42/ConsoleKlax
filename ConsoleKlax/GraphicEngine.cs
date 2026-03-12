@@ -22,7 +22,7 @@ internal sealed class GraphicEngine
             {
                 if (_backBuffer[i, j] != _frontBuffer[i, j])
                 {
-                    Console.SetCursorPosition(j, i+1);
+                    Console.SetCursorPosition(j, i + 1);
                     _frontBuffer[i, j] = _backBuffer[i, j];
                     Console.Write(_frontBuffer[i, j]);
                 }
@@ -36,31 +36,25 @@ internal sealed class GraphicEngine
         _backBuffer[coordinate.Y, coordinate.X] = value;
     }
 
-    internal record Coordinate
+    internal readonly struct Coordinate
     {
-        public Coordinate(int X, int Y)
+        public Coordinate(int x, int y)
         {
-            if (X is < 0 or >= Width)
+            if (x is < 0 or >= Width)
             {
-                throw new ArgumentOutOfRangeException(nameof(X), "out of buffer");
+                throw new ArgumentOutOfRangeException(nameof(x), "out of buffer");
             }
 
-            if (Y is < 0 or >= Height)
+            if (y is < 0 or >= Height)
             {
-                throw new ArgumentOutOfRangeException(nameof(Y), "out of buffer");
+                throw new ArgumentOutOfRangeException(nameof(y), "out of buffer");
             }
 
-            this.X = X;
-            this.Y = Y;
+            X = x;
+            Y = y;
         }
 
-        public int X { get; init; }
-        public int Y { get; init; }
-
-        public void Deconstruct(out int X, out int Y)
-        {
-            X = this.X;
-            Y = this.Y;
-        }
+        public int X { get; }
+        public int Y { get; }
     }
 }
