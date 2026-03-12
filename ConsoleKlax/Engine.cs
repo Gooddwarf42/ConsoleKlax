@@ -44,7 +44,8 @@ internal sealed class Engine
                     ? '@'
                     : '#';
 
-                _graphicEngine.Set(value, new GraphicEngine.Coordinate(i, j));
+                var background = (ConsoleColor) (i % 16);
+                _graphicEngine.Set(value, new GraphicEngine.Coordinate(i, j), background);
             }
         }
     }
