@@ -19,6 +19,8 @@ internal sealed class GraphicEngine
     public static void RestoreConsole()
     {
         Console.CursorVisible = true;
+        Console.BackgroundColor = ConsoleColor.Black;
+        Console.ForegroundColor = ConsoleColor.White;
         Console.WriteLine();
     }
 
@@ -44,6 +46,17 @@ internal sealed class GraphicEngine
         _backBuffer[coordinate.Y, coordinate.X].Char = value;
         _backBuffer[coordinate.Y, coordinate.X].BackgroundColor = background;
         _backBuffer[coordinate.Y, coordinate.X].ForegroundColor = foreground;
+    }
+
+    public void DrawSolidRectangle(Coordinate coordinate, int width, int height, ConsoleColor color)
+    {
+        for (int i = 0; i < height; i++)
+        {
+            for (int j = 0; j < width; j++)
+            {
+                Set(' ', new Coordinate(coordinate.X + j, coordinate.Y +  i), color);
+            }
+        }
     }
 
     private void WriteTile(int left, int top)

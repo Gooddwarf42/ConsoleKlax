@@ -10,6 +10,7 @@ internal sealed class Engine
     private const long FrameTicks = TimeSpan.TicksPerSecond / 60;
     private readonly Stopwatch _timer = new();
     private readonly GraphicEngine _graphicEngine = new();
+    private readonly Random _random = new Random();
 
     public void Run()
     {
@@ -21,7 +22,7 @@ internal sealed class Engine
             {
                 break;
             }
-            
+
             _timer.Restart();
 
             PerformLogic();
@@ -29,7 +30,7 @@ internal sealed class Engine
 
             WasteTime(_timer);
         }
-        
+
         GraphicEngine.RestoreConsole();
     }
 
@@ -37,28 +38,24 @@ internal sealed class Engine
     {
         count++;
 
-        for (int i = 0; i < 10; i++)
+        if (count % 60 != 0)
         {
-            for (int j = 0; j < 10; j++)
-            {
-                var gigi = i + j + (count / 60);
-
-                var value = gigi % 2 == 0
-                    ? '@'
-                    : '#';
-
-                //value = (char)(65 + j);
-                
-
-                var background = (ConsoleColor) ((i + (count / 60)) % 16);
-                _graphicEngine.Set(value, new Coordinate(j, i), background, (ConsoleColor)((int)(background + 5) % 16));
-            }
+            return;
         }
+
+        var coordX = _random.Next(0, GraphicEngine.Width);
+        var coordY = _random.Next(0, GraphicEngine.Width);
+        var width = _random.Next(1, GraphicEngine.Width - coordX);
+        var height = _random.Next(1, GraphicEngine.Height - coordY);
+
+        var color = _random.Next(1, 16);
+
+        _graphicEngine.DrawSolidRectangle(new Coordinate(coordX, coordY), width, height, (ConsoleColor)color);
     }
 
     private void DrawScreen()
     {
-        Console.SetCursorPosition(0,0); // non molto elegante, devo trovare come farglielo fare al graphic engine
+        Console.SetCursorPosition(0, 0); // non molto elegante, devo trovare come farglielo fare al graphic engine
         Console.BackgroundColor = ConsoleColor.Black; // non molto elegante, devo trovare come farglielo fare al graphic engine
         Console.ForegroundColor = ConsoleColor.White; // non molto elegante, devo trovare come farglielo fare al graphic engine
         Console.WriteLine($"frame {count}");
