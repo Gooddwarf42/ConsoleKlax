@@ -4,28 +4,36 @@ internal sealed class GraphicEngine
 {
     private const int Width = 10;
     private const int Height = 10;
-    private readonly char[,] _frontBuffer = new char[Height, Width]; // FOR NOW GOOD ENOUGH, probably need something more when adding colors
-    private readonly char[,] _backBuffer = new char[Height, Width]; // FOR NOW GOOD ENOUGH, probably need something more when adding colors
+    private char[,] _frontBuffer = new char[Height, Width]; // FOR NOW GOOD ENOUGH, probably need something more when adding colors
+    private char[,] _backBuffer = new char[Height, Width]; // FOR NOW GOOD ENOUGH, probably need something more when adding colors
+
+    public void Initialize()
+    {
+        Console.Clear();
+        Console.SetCursorPosition(0, 0);
+        Console.CursorVisible = false;
+    }
 
     public void Render()
     {
-        Console.Clear();
-
         for (int i = 0; i < Height; i++)
         {
             for (int j = 0; j < Width; j++)
             {
-                Console.Write(_frontBuffer[i, j]);
+                if (_backBuffer[i, j] != _frontBuffer[i, j])
+                {
+                    Console.SetCursorPosition(j, i+1);
+                    _frontBuffer[i, j] = _backBuffer[i, j];
+                    Console.Write(_frontBuffer[i, j]);
+                }
             }
-
-            Console.WriteLine();
         }
     }
 
     // TODO coordinates
     public void Set(char value, Coordinate coordinate)
     {
-        _frontBuffer[coordinate.Y, coordinate.X] = value;
+        _backBuffer[coordinate.Y, coordinate.X] = value;
     }
 
     internal record Coordinate

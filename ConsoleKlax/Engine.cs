@@ -12,6 +12,8 @@ internal sealed class Engine
 
     public void Run()
     {
+        _graphicEngine.Initialize();
+
         while (true)
         {
             _timer.Restart();
@@ -49,8 +51,9 @@ internal sealed class Engine
 
     private void DrawScreen()
     {
-        _graphicEngine.Render();
+        Console.SetCursorPosition(0,0); // non molto elegante, devo trovare come farglielo fare al graphic engine
         Console.WriteLine($"frame {count}");
+        _graphicEngine.Render();
     }
 
     private void WasteTime(Stopwatch stopwatch)
